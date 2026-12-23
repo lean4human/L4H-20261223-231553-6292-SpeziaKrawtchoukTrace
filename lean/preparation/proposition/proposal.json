@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "n X n Krawtchouk matrix",
+      "id": "size",
+      "lean_fragment": "Matrix (Fin n) (Fin n) ℤ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1 <= i,j <= n",
+      "id": "indices",
+      "lean_fragment": "fun i j =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "C(n-1,i-1)*hypergeom([1-i, 1-j], [1-n], 2)",
+      "id": "entry",
+      "lean_fragment": "(-1 : ℤ) ^ k * (Nat.choose j.val k : ℤ) *\n      (Nat.choose (n - 1 - j.val) (i.val - k) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "hypergeom([1-i, 1-j]",
+      "id": "termination",
+      "lean_fragment": "Finset.range (min i.val j.val + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A077957(n-1)",
+      "id": "domain",
+      "lean_fragment": "1 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Tr(M(n))",
+      "id": "trace",
+      "lean_fragment": "(speziaMatrix n).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A077957(n-1)",
+      "id": "evenodd",
+      "lean_fragment": "if n % 2 = 0 then 0 else (2 : ℤ) ^ ((n - 1) / 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-ac492b2dceade7eec3376cd1222ae2c3d40e0172",
+  "reading": {
+    "en": {
+      "contribution": "The trace alternates between zero and powers of two. Its zeros already differ from those of the permanent at size three.",
+      "credit": "Stefano Spezia records the trace as a shifted term of N. J. A. Sloane's A077957. Feinsilver and Kocik describe the symmetric representation of the Hadamard matrix and a general trace formula.",
+      "motivation": "Which matrix sizes have zero diagonal sum?",
+      "statement": "For a nonnegative integer $n$, let $K_n$ be the integer matrix with rows and columns numbered from $0$ to $n-1$. Its entry in row $i$ and column $j$ is the coefficient of $x^i$ in\n$$(1+x)^{n-1-j}(1-x)^j.$$\nUse the empty matrix when $n=0$.\n\nFor every integer $n\\ge1$, the sum of its diagonal entries satisfies\n$$\\operatorname{tr} K_n=\\begin{cases}0& n\\text{ even},\\\\ 2^{(n-1)/2}& n\\text{ odd}.\\end{cases}$$",
+      "title": "The trace of a Krawtchouk matrix in even and odd dimensions"
+    },
+    "zh": {
+      "contribution": "迹的取值在零和二的幂之间交替。三阶时迹为二，积和式为零。",
+      "credit": "Stefano Spezia 用 N. J. A. Sloane 的 A077957 表示迹。Feinsilver 和 Kocik 给出 Hadamard 矩阵的对称幂表示和一般的迹公式。",
+      "motivation": "哪些阶数的对角元素之和为零？",
+      "statement": "对非负整数 $n$，令 $K_n$ 为行、列均从 $0$ 编到 $n-1$ 的整数矩阵。第 $i$ 行第 $j$ 列的元素是多项式\n$$(1+x)^{n-1-j}(1-x)^j$$\n中 $x^i$ 的系数。规定 $K_0$ 为空矩阵。\n\n对每个整数 $n\\ge1$，矩阵的对角元素之和满足\n$$\\operatorname{tr} K_n=\\begin{cases}0& n\\text{ 为偶数},\\\\ 2^{(n-1)/2}& n\\text{ 为奇数}.\\end{cases}$$",
+      "title": "奇数阶和偶数阶 Krawtchouk 矩阵的迹"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-231553-6292-SpeziaKrawtchoukTrace",
+  "review_scope": {
+    "boundary_cases": "The even indices of A077957 have successive powers of two and the odd indices are zero. Shifting the index down one puts zero at even matrix sizes.",
+    "correspondence": {
+      "conclusion": "The trace is zero at even size and the indicated power of two at odd size.",
+      "correspondence": "Subtract one from both source indices. The alternating binomial convolution extracts the indicated coefficient. This is the finite polynomial form of the terminating hypergeometric expression in the entry, with no terms beyond the smaller index. The product uses the column convention of Feinsilver and Kocik. Size zero has no entries. The even indices of A077957 have successive powers of two and the odd indices are zero. Shifting the index down one puts zero at even matrix sizes.",
+      "definitions": "The source uses term $n-1$ of a sequence indexed from zero. This identity starts at size one.",
+      "hypotheses": "A positive matrix size.",
+      "reviewer": "site-review-3yr1c39iX02dQ3rsCVQbI4_qMSLr5OTFaNZwPMxg9rI",
+      "scope": "The even indices of A077957 have successive powers of two and the odd indices are zero. Shifting the index down one puts zero at even matrix sizes.",
+      "source_statement": "For a nonnegative integer $n$, let $K_n$ be the integer matrix with rows and columns numbered from $0$ to $n-1$. Its entry in row $i$ and column $j$ is the coefficient of $x^i$ in\n$$(1+x)^{n-1-j}(1-x)^j.$$\nUse the empty matrix when $n=0$.\n\nFor every integer $n\\ge1$, the sum of its diagonal entries satisfies\n$$\\operatorname{tr} K_n=\\begin{cases}0& n\\text{ even},\\\\ 2^{(n-1)/2}& n\\text{ odd}.\\end{cases}$$"
+    },
+    "dependencies": "Integer matrices on finite ordinals, binomial coefficients and finite sums. The selected invariant is taken from Mathlib for the given matrix size.",
+    "domains": "The source uses term $n-1$ of a sequence indexed from zero. This identity starts at size one.",
+    "nonvacuity": "Sizes one, two and three give traces one, zero and two.",
+    "preparer": "site-publication-ac492b2dceade7eec3376cd1222ae2c3d40e0172",
+    "reviewer": "site-review-3yr1c39iX02dQ3rsCVQbI4_qMSLr5OTFaNZwPMxg9rI",
+    "source_sha256": "7a8a2c2bc8c625b9393f90fbedde8df0bdcd86af4098678871f17d6511583042",
+    "target_digest": "89acefaeb67dfe0c052a2843d0381fef3ec602b258983d9cc1f29c9a028792c2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stefano Spezia"
+    ],
+    "locator": "Stefano Spezia, OEIS A397445, revision fifteen, lines five and six and the second formula on line ten, trace.",
+    "path": "README.md",
+    "prior_credit": "Stefano Spezia records the trace as a shifted term of N. J. A. Sloane's A077957. Feinsilver and Kocik describe the symmetric representation of the Hadamard matrix and a general trace formula.",
+    "revision": "ac492b2dceade7eec3376cd1222ae2c3d40e0172",
+    "sha256": "7a8a2c2bc8c625b9393f90fbedde8df0bdcd86af4098678871f17d6511583042"
+  },
+  "source_digest": "7a8a2c2bc8c625b9393f90fbedde8df0bdcd86af4098678871f17d6511583042",
+  "sources": {
+    "README.md": {
+      "sha256": "7a8a2c2bc8c625b9393f90fbedde8df0bdcd86af4098678871f17d6511583042"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.Trace\nimport Mathlib.Data.Nat.Choose.Basic\n\ndef speziaMatrix (n : ℕ) : Matrix (Fin n) (Fin n) ℤ := fun i j =>\n  ∑ k ∈ Finset.range (min i.val j.val + 1),\n    (-1 : ℤ) ^ k * (Nat.choose j.val k : ℤ) *\n      (Nat.choose (n - 1 - j.val) (i.val - k) : ℤ)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → (speziaMatrix n).trace =\n    if n % 2 = 0 then 0 else (2 : ℤ) ^ ((n - 1) / 2)\n",
+    "state": "preparing",
+    "target_digest": "89acefaeb67dfe0c052a2843d0381fef3ec602b258983d9cc1f29c9a028792c2"
+  },
+  "target_id": "proposition"
+}
