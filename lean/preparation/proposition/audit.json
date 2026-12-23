@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The size parameter n is the count of rows and columns. Feinsilver and Kocik index by homogeneous degree n−1 at positive sizes. Size zero has an empty index type. The n=0 convention is empty, so it imposes no coefficient obligation.",
+      "clause": "size",
+      "conclusion": "The size parameter n is the count of rows and columns. Feinsilver and Kocik index by homogeneous degree n−1 at positive sizes. Size zero has an empty index type.",
+      "definitions": "The size parameter n is the count of rows and columns. Feinsilver and Kocik index by homogeneous degree n−1 at positive sizes. Size zero has an empty index type.",
+      "dependencies": "This clause uses integer arithmetic, natural binomial coefficients and finite matrix operations, with the specific operation covered by the elaborated pinned Mathlib imports.",
+      "hypotheses": "The one-based indices of the original become finite zero-based row and column indices; the nonnegative size never imposes a further assumption. All positive sizes are covered by the source index shift, with both parity branches checked. The source reports this formula and the separate paper supplies the symmetric trace theorem.",
+      "nonvacuity": "The size-one matrix is [1] by coefficient extraction and the size-two matrix is [1,1;1,−1]. The latter tests the signs; the empty permanent and determinant are one.",
+      "quantifiers": "All positive sizes are covered by the source index shift, with both parity branches checked. The source reports this formula and the separate paper supplies the symmetric trace theorem.",
+      "scope_and_credit": "The exact source is Stefano Spezia’s OEIS A397445 revision fifteen. All positive sizes are covered by the source index shift, with both parity branches checked. The source reports this formula and the separate paper supplies the symmetric trace theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source indexes rows and columns from 1 through n. Subtract one from both to obtain exactly Fin n × Fin n. Row i is the extracted degree and column j specifies the exponents. The n=0 convention is empty, so it imposes no coefficient obligation.",
+      "clause": "indices",
+      "conclusion": "The source indexes rows and columns from 1 through n. Subtract one from both to obtain exactly Fin n × Fin n. Row i is the extracted degree and column j specifies the exponents.",
+      "definitions": "The source indexes rows and columns from 1 through n. Subtract one from both to obtain exactly Fin n × Fin n. Row i is the extracted degree and column j specifies the exponents.",
+      "dependencies": "This clause uses integer arithmetic, natural binomial coefficients and finite matrix operations, with the specific operation covered by the elaborated pinned Mathlib imports.",
+      "hypotheses": "The one-based indices of the original become finite zero-based row and column indices; the nonnegative size never imposes a further assumption. All positive sizes are covered by the source index shift, with both parity branches checked. The source reports this formula and the separate paper supplies the symmetric trace theorem.",
+      "nonvacuity": "The size-one matrix is [1] by coefficient extraction and the size-two matrix is [1,1;1,−1]. The latter tests the signs; the empty permanent and determinant are one.",
+      "quantifiers": "All positive sizes are covered by the source index shift, with both parity branches checked. The source reports this formula and the separate paper supplies the symmetric trace theorem.",
+      "scope_and_credit": "The exact source is Stefano Spezia’s OEIS A397445 revision fifteen. All positive sizes are covered by the source index shift, with both parity branches checked. The source reports this formula and the separate paper supplies the symmetric trace theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero-based i and j, C(n−1,i) times the k-th hypergeometric term is (−2)^k C(j,k) C(n−1−k,i−k). This is also the coefficient obtained by expanding (1+x)^(n−1−j)((1+x)−2x)^j, hence the assigned signed binomial convolution. The n=0 convention is empty, so it imposes no coefficient obligation.",
+      "clause": "entry",
+      "conclusion": "At zero-based i and j, C(n−1,i) times the k-th hypergeometric term is (−2)^k C(j,k) C(n−1−k,i−k). This is also the coefficient obtained by expanding (1+x)^(n−1−j)((1+x)−2x)^j, hence the assigned signed binomial convolution.",
+      "definitions": "At zero-based i and j, C(n−1,i) times the k-th hypergeometric term is (−2)^k C(j,k) C(n−1−k,i−k). This is also the coefficient obtained by expanding (1+x)^(n−1−j)((1+x)−2x)^j, hence the assigned signed binomial convolution.",
+      "dependencies": "This clause uses integer arithmetic, natural binomial coefficients and finite matrix operations, with the specific operation covered by the elaborated pinned Mathlib imports.",
+      "hypotheses": "The one-based indices of the original become finite zero-based row and column indices; the nonnegative size never imposes a further assumption. All positive sizes are covered by the source index shift, with both parity branches checked. The source reports this formula and the separate paper supplies the symmetric trace theorem.",
+      "nonvacuity": "The size-one matrix is [1] by coefficient extraction and the size-two matrix is [1,1;1,−1]. The latter tests the signs; the empty permanent and determinant are one.",
+      "quantifiers": "All positive sizes are covered by the source index shift, with both parity branches checked. The source reports this formula and the separate paper supplies the symmetric trace theorem.",
+      "scope_and_credit": "The exact source is Stefano Spezia’s OEIS A397445 revision fifteen. All positive sizes are covered by the source index shift, with both parity branches checked. The source reports this formula and the separate paper supplies the symmetric trace theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A valid coefficient term requires 0≤k≤i and 0≤k≤j. Since i and j are less than n, all falling denominator factors up to that bound in the terminating hypergeometric comparison are nonzero. The n=0 convention is empty, so it imposes no coefficient obligation.",
+      "clause": "termination",
+      "conclusion": "A valid coefficient term requires 0≤k≤i and 0≤k≤j. Since i and j are less than n, all falling denominator factors up to that bound in the terminating hypergeometric comparison are nonzero.",
+      "definitions": "A valid coefficient term requires 0≤k≤i and 0≤k≤j. Since i and j are less than n, all falling denominator factors up to that bound in the terminating hypergeometric comparison are nonzero.",
+      "dependencies": "This clause uses integer arithmetic, natural binomial coefficients and finite matrix operations, with the specific operation covered by the elaborated pinned Mathlib imports.",
+      "hypotheses": "The one-based indices of the original become finite zero-based row and column indices; the nonnegative size never imposes a further assumption. All positive sizes are covered by the source index shift, with both parity branches checked. The source reports this formula and the separate paper supplies the symmetric trace theorem.",
+      "nonvacuity": "The size-one matrix is [1] by coefficient extraction and the size-two matrix is [1,1;1,−1]. The latter tests the signs; the empty permanent and determinant are one.",
+      "quantifiers": "All positive sizes are covered by the source index shift, with both parity branches checked. The source reports this formula and the separate paper supplies the symmetric trace theorem.",
+      "scope_and_credit": "The exact source is Stefano Spezia’s OEIS A397445 revision fifteen. All positive sizes are covered by the source index shift, with both parity branches checked. The source reports this formula and the separate paper supplies the symmetric trace theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A077957 starts at zero, so the source formula at n−1 applies starting at n=1. The trace at n=1 is the diagonal entry one. The n=0 convention is empty, so it imposes no coefficient obligation.",
+      "clause": "domain",
+      "conclusion": "A077957 starts at zero, so the source formula at n−1 applies starting at n=1. The trace at n=1 is the diagonal entry one.",
+      "definitions": "A077957 starts at zero, so the source formula at n−1 applies starting at n=1. The trace at n=1 is the diagonal entry one.",
+      "dependencies": "This clause uses integer arithmetic, natural binomial coefficients and finite matrix operations, with the specific operation covered by the elaborated pinned Mathlib imports.",
+      "hypotheses": "The one-based indices of the original become finite zero-based row and column indices; the nonnegative size never imposes a further assumption. All positive sizes are covered by the source index shift, with both parity branches checked. The source reports this formula and the separate paper supplies the symmetric trace theorem.",
+      "nonvacuity": "The size-one matrix is [1] by coefficient extraction and the size-two matrix is [1,1;1,−1]. The latter tests the signs; the empty permanent and determinant are one.",
+      "quantifiers": "All positive sizes are covered by the source index shift, with both parity branches checked. The source reports this formula and the separate paper supplies the symmetric trace theorem.",
+      "scope_and_credit": "The exact source is Stefano Spezia’s OEIS A397445 revision fifteen. All positive sizes are covered by the source index shift, with both parity branches checked. The source reports this formula and the separate paper supplies the symmetric trace theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Matrix.trace adds only diagonal entries. At sizes one, two and three this yields 1, 0 and 2, respectively, agreeing with the shifted sequence. The n=0 convention is empty, so it imposes no coefficient obligation.",
+      "clause": "trace",
+      "conclusion": "Matrix.trace adds only diagonal entries. At sizes one, two and three this yields 1, 0 and 2, respectively, agreeing with the shifted sequence.",
+      "definitions": "Matrix.trace adds only diagonal entries. At sizes one, two and three this yields 1, 0 and 2, respectively, agreeing with the shifted sequence.",
+      "dependencies": "This clause uses integer arithmetic, natural binomial coefficients and finite matrix operations, with the specific operation covered by the elaborated pinned Mathlib imports.",
+      "hypotheses": "The one-based indices of the original become finite zero-based row and column indices; the nonnegative size never imposes a further assumption. All positive sizes are covered by the source index shift, with both parity branches checked. The source reports this formula and the separate paper supplies the symmetric trace theorem.",
+      "nonvacuity": "The size-one matrix is [1] by coefficient extraction and the size-two matrix is [1,1;1,−1]. The latter tests the signs; the empty permanent and determinant are one.",
+      "quantifiers": "All positive sizes are covered by the source index shift, with both parity branches checked. The source reports this formula and the separate paper supplies the symmetric trace theorem.",
+      "scope_and_credit": "The exact source is Stefano Spezia’s OEIS A397445 revision fifteen. All positive sizes are covered by the source index shift, with both parity branches checked. The source reports this formula and the separate paper supplies the symmetric trace theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The symmetric trace generating function for the 2×2 Hadamard matrix is 1/(1−2t²), since its trace is zero and determinant −2. Degree n−1 gives the asserted even-size zero and odd-size power. The n=0 convention is empty, so it imposes no coefficient obligation.",
+      "clause": "evenodd",
+      "conclusion": "The symmetric trace generating function for the 2×2 Hadamard matrix is 1/(1−2t²), since its trace is zero and determinant −2. Degree n−1 gives the asserted even-size zero and odd-size power.",
+      "definitions": "The symmetric trace generating function for the 2×2 Hadamard matrix is 1/(1−2t²), since its trace is zero and determinant −2. Degree n−1 gives the asserted even-size zero and odd-size power.",
+      "dependencies": "This clause uses integer arithmetic, natural binomial coefficients and finite matrix operations, with the specific operation covered by the elaborated pinned Mathlib imports.",
+      "hypotheses": "The one-based indices of the original become finite zero-based row and column indices; the nonnegative size never imposes a further assumption. All positive sizes are covered by the source index shift, with both parity branches checked. The source reports this formula and the separate paper supplies the symmetric trace theorem.",
+      "nonvacuity": "The size-one matrix is [1] by coefficient extraction and the size-two matrix is [1,1;1,−1]. The latter tests the signs; the empty permanent and determinant are one.",
+      "quantifiers": "All positive sizes are covered by the source index shift, with both parity branches checked. The source reports this formula and the separate paper supplies the symmetric trace theorem.",
+      "scope_and_credit": "The exact source is Stefano Spezia’s OEIS A397445 revision fifteen. All positive sizes are covered by the source index shift, with both parity branches checked. The source reports this formula and the separate paper supplies the symmetric trace theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "91fbdd0f952017350fc90103009c2ddfa16ff84d8650d736f5ebe161e8111569",
+  "repository": "lean4human/L4H-20261223-231553-6292-SpeziaKrawtchoukTrace",
+  "reviewer_operation": "site-review-3yr1c39iX02dQ3rsCVQbI4_qMSLr5OTFaNZwPMxg9rI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "All positive sizes are covered by the source index shift, with both parity branches checked. The source reports this formula and the separate paper supplies the symmetric trace theorem. Line ten uses A077957 at n−1. I verified the parity formula in the referenced sequence and the symmetric trace generating function in Feinsilver and Kocik, Theorem 4.4. The first eligible size gives one.",
+  "source_digest": "7a8a2c2bc8c625b9393f90fbedde8df0bdcd86af4098678871f17d6511583042",
+  "target_id": "proposition"
+}

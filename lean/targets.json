@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "89acefaeb67dfe0c052a2843d0381fef3ec602b258983d9cc1f29c9a028792c2",
-      "source": {
-        "revision": "ac492b2dceade7eec3376cd1222ae2c3d40e0172",
-        "path": "README.md",
-        "sha256": "7a8a2c2bc8c625b9393f90fbedde8df0bdcd86af4098678871f17d6511583042",
-        "authors": [
-          "Stefano Spezia"
-        ],
-        "locator": "Stefano Spezia, OEIS A397445, revision fifteen, lines five and six and the second formula on line ten, trace.",
-        "prior_credit": "Stefano Spezia records the trace as a shifted term of N. J. A. Sloane's A077957. Feinsilver and Kocik describe the symmetric representation of the Hadamard matrix and a general trace formula."
-      },
       "reading": {
         "en": {
           "statement": "For a nonnegative integer $n$, let $K_n$ be the integer matrix with rows and columns numbered from $0$ to $n-1$. Its entry in row $i$ and column $j$ is the coefficient of $x^i$ in\n$$(1+x)^{n-1-j}(1-x)^j.$$\nUse the empty matrix when $n=0$.\n\nFor every integer $n\\ge1$, the sum of its diagonal entries satisfies\n$$\\operatorname{tr} K_n=\\begin{cases}0& n\\text{ even},\\\\ 2^{(n-1)/2}& n\\text{ odd}.\\end{cases}$$",
@@ -35,7 +23,43 @@
           "title": "奇数阶和偶数阶 Krawtchouk 矩阵的迹",
           "value": "迹的取值在零和二的幂之间交替。三阶时迹为二，积和式为零。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The even indices of A077957 have successive powers of two and the odd indices are zero. Shifting the index down one puts zero at even matrix sizes.",
+        "correspondence": {
+          "conclusion": "The trace is zero at even size and the indicated power of two at odd size.",
+          "correspondence": "Subtract one from both source indices. The alternating binomial convolution extracts the indicated coefficient. This is the finite polynomial form of the terminating hypergeometric expression in the entry, with no terms beyond the smaller index. The product uses the column convention of Feinsilver and Kocik. Size zero has no entries. The even indices of A077957 have successive powers of two and the odd indices are zero. Shifting the index down one puts zero at even matrix sizes.",
+          "definitions": "The source uses term $n-1$ of a sequence indexed from zero. This identity starts at size one.",
+          "hypotheses": "A positive matrix size.",
+          "reviewer": "site-review-3yr1c39iX02dQ3rsCVQbI4_qMSLr5OTFaNZwPMxg9rI",
+          "scope": "The even indices of A077957 have successive powers of two and the odd indices are zero. Shifting the index down one puts zero at even matrix sizes.",
+          "source_statement": "For a nonnegative integer $n$, let $K_n$ be the integer matrix with rows and columns numbered from $0$ to $n-1$. Its entry in row $i$ and column $j$ is the coefficient of $x^i$ in\n$$(1+x)^{n-1-j}(1-x)^j.$$\nUse the empty matrix when $n=0$.\n\nFor every integer $n\\ge1$, the sum of its diagonal entries satisfies\n$$\\operatorname{tr} K_n=\\begin{cases}0& n\\text{ even},\\\\ 2^{(n-1)/2}& n\\text{ odd}.\\end{cases}$$"
+        },
+        "dependencies": "Integer matrices on finite ordinals, binomial coefficients and finite sums. The selected invariant is taken from Mathlib for the given matrix size.",
+        "domains": "The source uses term $n-1$ of a sequence indexed from zero. This identity starts at size one.",
+        "evidence": {
+          "audit_sha256": "30decfc1c20958a87fa25a3bf35f743fd1f33f68a253282175e079b53afd3827",
+          "owner_pull_request": 1,
+          "proposal_sha256": "91fbdd0f952017350fc90103009c2ddfa16ff84d8650d736f5ebe161e8111569"
+        },
+        "nonvacuity": "Sizes one, two and three give traces one, zero and two.",
+        "preparer": "site-publication-ac492b2dceade7eec3376cd1222ae2c3d40e0172",
+        "reviewer": "site-review-3yr1c39iX02dQ3rsCVQbI4_qMSLr5OTFaNZwPMxg9rI",
+        "source_sha256": "7a8a2c2bc8c625b9393f90fbedde8df0bdcd86af4098678871f17d6511583042",
+        "target_digest": "89acefaeb67dfe0c052a2843d0381fef3ec602b258983d9cc1f29c9a028792c2"
+      },
+      "source": {
+        "authors": [
+          "Stefano Spezia"
+        ],
+        "locator": "Stefano Spezia, OEIS A397445, revision fifteen, lines five and six and the second formula on line ten, trace.",
+        "path": "README.md",
+        "prior_credit": "Stefano Spezia records the trace as a shifted term of N. J. A. Sloane's A077957. Feinsilver and Kocik describe the symmetric representation of the Hadamard matrix and a general trace formula.",
+        "revision": "ac492b2dceade7eec3376cd1222ae2c3d40e0172",
+        "sha256": "7a8a2c2bc8c625b9393f90fbedde8df0bdcd86af4098678871f17d6511583042"
+      },
+      "state": "ready",
+      "target_digest": "89acefaeb67dfe0c052a2843d0381fef3ec602b258983d9cc1f29c9a028792c2"
     }
   }
 }
